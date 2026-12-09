@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏可以搞的模拟女友_虚拟恋爱游戏体验_模拟女友互动玩法</title>
+<meta name="description" content="游戏可以搞的模拟女友专题，介绍虚拟恋爱游戏中的模拟女友互动玩法、角色养成、对话系统与情感体验，带你了解如何挑选适合自己的模拟女友游戏。">
+<meta name="keywords" content="游戏可以搞的模拟女友,虚拟恋爱游戏,模拟女友互动玩法,恋爱模拟,角色养成">
+<link rel="canonical" href="https://example.com/moni-nvyou">
+<style>
+:root{
+  --brand:#5b4bff;
+  --brand-deep:#3a2fd1;
+  --brand-soft:#ecebff;
+  --accent:#ff6fa5;
+  --accent-soft:#ffe7f0;
+  --ink:#1c1b2b;
+  --ink-soft:#4b4a63;
+  --muted:#7b7a92;
+  --line:#e2e1f0;
+  --bg:#f7f7fd;
+  --card:#ffffff;
+  --ok:#13a67b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(58,47,209,.10);
+  --shadow-hover:0 18px 42px rgba(58,47,209,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,3.2vw,2.7rem);letter-spacing:-.5px}
+h2{font-size:clamp(1.35rem,2.2vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.4vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1.2rem;min-height:64px;flex-wrap:nowrap}
+.logo{
+  font-weight:800;font-size:1.05rem;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 0 0 4px var(--brand-soft);
+}
+.nav-links{display:flex;gap:.35rem;margin-left:auto;list-style:none;padding:0}
+.nav-links a{
+  display:inline-block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-soft);font-size:.94rem;font-weight:600;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 3px rgba(91,75,255,.28)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-deep);font-size:1.2rem;width:44px;height:40px;border-radius:12px;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid rgba(91,75,255,.35)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 460px at 85% -10%,rgba(255,111,165,.22),transparent 62%),
+    radial-gradient(900px 500px at 8% 0%,rgba(91,75,255,.20),transparent 60%),
+    linear-gradient(175deg,#f2f1ff 0%,#fbfaff 55%,#f7f7fd 100%);
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.4rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .9rem;font-size:.82rem;font-weight:700;color:var(--brand-deep);
+  box-shadow:0 4px 14px rgba(91,75,255,.08);margin-bottom:1rem;
+}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,111,165,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,111,165,0)}100%{box-shadow:0 0 0 0 rgba(255,111,165,0)}}
+.hero p.lead{font-size:clamp(1rem,1.3vw,1.13rem);color:var(--ink-soft);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 10px 24px rgba(91,75,255,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(91,75,255,.4);color:#fff}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);color:var(--brand-deep)}
+.btn:focus-visible{outline:3px solid rgba(91,75,255,.4);outline-offset:2px}
+.hero-figure{
+  border-radius:24px;overflow:hidden;background:#fff;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+  transform:rotate(-1.2deg);transition:transform .35s;
+}
+.hero-figure:hover{transform:rotate(0) translateY(-4px)}
+.hero-figure img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.6rem);margin-top:1.8rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.sec-tag{
+  font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.5rem;
+}
+.sec-head p{color:var(--ink-soft);margin:0}
+
+/* 卡片网格 */
+.grid{display:grid;gap:clamp(1rem,2vw,1.5rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#cfccf7}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--brand-soft)}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.4rem;font-size:1.08rem}
+.card-body p{color:var(--ink-soft);font-size:.94rem;margin-bottom:.8rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-deep);
+  background:var(--brand-soft);border-radius:999px;padding:.14rem .6rem;margin:0 .35rem .35rem 0;
+}
+.tag.pink{background:var(--accent-soft);color:#c2336a}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted)}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{
+  font-family:inherit;font-size:.86rem;font-weight:700;color:var(--ink-soft);
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.42rem 1rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(91,75,255,.28)}
+.chip:focus-visible{outline:3px solid rgba(91,75,255,.35);outline-offset:2px}
+.hidden{display:none!important}
+
+/* 特色长文 */
+.feature-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.feature-split figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.feature-split figure img{aspect-ratio:5/4;object-fit:cover;width:100%}
+.feature-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.8rem}
+.feature-list li{display:flex;gap:.7rem;align-items:flex-start}
+.feature-list .num{
+  flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:.82rem;
+}
+
+/* 时间线/流程 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;transition:.2s;
+}
+.step:hover{border-color:#cfccf7;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-weight:800;font-size:.8rem;color:var(--brand);
+  background:var(--brand-soft);border-radius:8px;padding:.14rem .5rem;display:inline-block;margin-bottom:.6rem;
+}
+.step h3{font-size:1.02rem;margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* 互动区 */
+.interact{
+  background:linear-gradient(150deg,#ffffff,#f3f2ff 65%,#ffeef4);
+  border:1px solid var(--line);border-radius:22px;padding:clamp(1.5rem,4vw,2.8rem);
+  box-shadow:var(--shadow);
+}
+.interact-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.9rem;font-weight:700;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);transform:translateY(-4px);box-shadow:0 6px 16px rgba(91,75,255,.16)}
+.icon-btn.is-active{background:var(--accent-soft);border-color:var(--accent);color:#c2336a}
+.icon-btn.liked{background:var(--brand);border-color:var(--brand);color:#fff}
+.icon-btn.saved{background:#e3fbf3;border-color:var(--ok);color:#0b7a5a}
+.icon-btn:focus-visible{outline:3px solid rgba(91,75,255,.35);outline-offset:2px}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;font-family:inherit;font-size:1rem;font-weight:700;color:var(--ink);
+  background:none;border:none;padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand-deep)}
+.faq-q:focus-visible{outline:3px solid rgba(91,75,255,.35);outline-offset:-3px}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-weight:800}
+.faq-item.open .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft);font-size:.94rem}
+.faq-a div{padding:0 1.2rem 1.1rem}
+
+/* 评论 */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow)}
+.comment-item{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px dashed var(--line)}
+.comment-item:last-child{border-bottom:none}
+.avatar{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--accent));font-size:.9rem}
+.comment-item p{margin:.15rem 0 0;font-size:.93rem;color:var(--ink-soft)}
+.comment-item strong{font-size:.92rem}
+
+/* 页脚 */
+.site-footer{background:#181731;color:#c9c7e2;padding:clamp(2.2rem,5vw,3.4rem) 0 1.6rem;margin-top:1rem}
+.site-footer a{color:#dcdaf5}
+.site-footer a:hover{color:#fff}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+.site-footer p{font-size:.9rem;color:#a9a7c9}
+.footer-bottom{border-top:1px solid #2c2b4a;margin-top:2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:#8f8db0}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:18px;bottom:22px;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:0 10px 24px rgba(91,75,255,.4);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brand-deep)}
+.to-top:focus-visible{outline:3px solid rgba(255,111,165,.6);outline-offset:2px}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:#181731;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;white-space:nowrap;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 模态 */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(24,23,49,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:90;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 30px 70px rgba(0,0,0,.3);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:.6rem}
+.modal p{color:var(--ink-soft);font-size:.94rem}
+.modal .btn{margin-top:.6rem}
+textarea,input[type="text"]{
+  width:100%;font-family:inherit;font-size:.94rem;padding:.7rem .9rem;
+  border:1px solid var(--line);border-radius:12px;background:#fafaff;color:var(--ink);resize:vertical;
+}
+textarea:focus,input[type="text"]:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{transform:none;max-width:640px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .feature-split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;top:64px;left:0;right:0;flex-direction:column;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;
+    display:none;box-shadow:0 18px 30px rgba(58,47,209,.12);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .9rem;border-radius:10px}
+  .nav-toggle{display:block}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 auto}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav-wrap" aria-label="主导航">
+    <span class="logo"><span class="dot" aria-hidden="true"></span>游戏可以搞的模拟女友</span>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#intro">玩法解析</a></li>
+      <li><a href="#roles">角色图鉴</a></li>
+      <li><a href="#picks">精选推荐</a></li>
+      <li><a href="#flow">互动节奏</a></li>
+      <li><a href="#faq">常见问答</a></li>
+      <li><a href="#talk">玩家互动</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="intro">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026 冬季·模拟恋情体验观察</span>
+        <h1>游戏可以搞的模拟女友，虚拟恋爱也能认真经营</h1>
+        <p class="lead">在游戏里搞一个模拟女友，不是简单地看几句甜言蜜语。它更像一场可以反复调整节奏的情感练习：你可以选择她的性格、陪她度过日常、在对话里试探彼此的边界，也可以在某个雨夜的分岔口，决定这段关系往哪里走。</p>
+        <p class="lead">这份专题围绕游戏可以搞的模拟女友这一主题，拆解虚拟恋爱游戏中的角色养成、对话系统、情绪反馈与剧情分支，帮助你在众多作品中找到真正合拍的模拟女友体验。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">看看精选推荐</a>
+          <a class="btn btn-ghost" href="#roles">进入角色图鉴</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>36+</b><span>可选性格原型</span></div>
+          <div class="stat"><b>1200+</b><span>可触发对话片段</span></div>
+          <div class="stat"><b>7 天</b><span>平均心动周期</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="模拟女友游戏中温柔微笑的虚拟女孩角色画面" loading="eager" width="900" height="765">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 玩法解析 -->
+  <section aria-labelledby="playTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Play System</span>
+        <h2 id="playTitle">模拟女友为什么好玩：三套核心系统支撑整段关系</h2>
+        <p>一款成熟的模拟女友游戏，通常由性格设定、对话选择与情绪记忆三条线组成。它们互相咬合，让你每天的举动都会在之后被"她"记住。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80" alt="模拟女友角色性格设定界面中的甜美系女孩形象" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>性格设定：从第一步就分流</h3>
+            <p>傲娇、治愈、元气、清冷……不同性格原型会改变她对同一句话的反应。游戏可以搞的模拟女友，关键在于先想清楚自己更享受哪一种相处张力，再决定初始设定。</p>
+            <div><span class="tag">性格原型</span><span class="tag pink">初识阶段</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80" alt="虚拟恋爱游戏中玩家与模拟女友进行对话选项的画面" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>对话选择：每句话都有回响</h3>
+            <p>对话框不是装饰。回复的时机、语气、是否主动追问，都会累积成好感度与信任值。模拟女友互动玩法的乐趣，就藏在那些看似无关紧要的小回答里。</p>
+            <div><span class="tag">对话系统</span><span class="tag pink">好感累积</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80" alt="模拟女友游戏角色情绪反馈与心动瞬间特写" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>情绪记忆：她会记住你的选择</h3>
+            <p>优秀的虚拟恋爱游戏会让角色拥有情绪记忆。你上次爽约、这次主动送花，她都会在后续剧情里提起。这种被记住的感觉，是模拟女友最动人的部分。</p>
+            <div><span class="tag">情绪反馈</span><span class="tag pink">关系记忆</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 长文特色 -->
+  <section aria-labelledby="deepTitle" style="background:linear-gradient(180deg,#f7f7fd,#f1f0ff 50%,#f7f7fd)">
+    <div class="container feature-split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="游戏可以搞的模拟女友体验中角色日常陪伴场景" loading="lazy" width="900" height="720">
+      </figure>
+      <div>
+        <span class="sec-tag">Deep Dive</span>
+        <h2 id="deepTitle">把"模拟女友"当成一段关系来玩</h2>
+        <p>很多人第一次接触游戏可以搞的模拟女友时，会把它理解成闯关式的小游戏：送礼物、涨数值、解锁结局。但真正耐玩的恋爱模拟作品，往往在数值之外还有一层更柔软的东西——节奏感。</p>
+        <p>你不必每天上线报到，但连续缺席会让剧情进入"疏远线"；你可以适度调侃，但在她情绪低谷的那几天，需要换成更耐心的回应。模拟女友互动玩法的核心，是学会读空气，而不是背答案。</p>
+        <ul class="feature-list">
+          <li><span class="num">1</span><div><strong>日常感优先。</strong>比起浓烈的告白，虚拟恋爱游戏里更动人的常常是一句"今天辛苦了"。</div></li>
+          <li><span class="num">2</span><div><strong>允许关系有起伏。</strong>矛盾与和解比一路顺风更真实，也更能体现角色养成深度。</div></li>
+          <li><span class="num">3</span><div><strong>别急着刷结局。</strong>模拟女友的乐趣在过程，慢慢走反而更容易撞见隐藏剧情。</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 角色图鉴 -->
+  <section id="roles" aria-labelledby="rolesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Character Codex</span>
+        <h2 id="rolesTitle">角色图鉴：六种性格，六种相处方式</h2>
+        <p>下面是游戏可以搞的模拟女友主题中最受欢迎的六类角色原型。点击标签可以筛选，看看哪一类更适合你的相处习惯。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="角色类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="sweet" aria-pressed="false">治愈系</button>
+        <button class="chip" data-filter="tsundere" aria-pressed="false">傲娇系</button>
+        <button class="chip" data-filter="genki" aria-pressed="false">元气系</button>
+        <button class="chip" data-filter="cool" aria-pressed="false">清冷系</button>
+      </div>
+
+      <div class="grid grid-3" id="roleGrid">
+        <article class="card role-card" data-type="sweet">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80" alt="治愈系模拟女友角色微笑注视画面" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>治愈系·林知夏</h3>
+            <p>说话轻、情绪稳，最擅长在你疲惫时递上一杯热奶茶。和她相处不需要表现得多厉害，安静待着就很好。</p>
+            <div><span class="tag">低压力</span><span class="tag pink">慢热型</span></div>
+            <div class="card-foot"><span>适合：需要陪伴感的人</span></div>
+          </div>
+        </article>
+        <article class="card role-card" data-type="tsundere">
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=700&q=80" alt="傲娇系模拟女友角色别过头去的经典表情" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>傲娇系·沈梨</h3>
+            <p>嘴上说着"才没有等你"，对话框却永远秒回。模拟女友互动玩法里，傲娇线的乐趣就在于拆穿那层薄薄的伪装。</p>
+            <div><span class="tag">高反差</span><span class="tag pink">心跳型</span></div>
+            <div class="card-foot"><span>适合：喜欢推拉感的人</span></div>
+          </div>
+        </article>
+        <article class="card role-card" data-type="genki">
+          <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=80" alt="元气系模拟女友角色活力满满的形象" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>元气系·苏跳跳</h3>
+            <p>她的日程表永远排满，还会硬拉着你一起打卡。虚拟恋爱游戏里少见的"高能量陪伴型"，玩久了心情会变好。</p>
+            <div><span class="tag">高能</span><span class="tag pink">日常系</span></div>
+            <div class="card-foot"><span>适合：想被带动情绪的人</span></div>
+          </div>
+        </article>
+        <article class="card role-card" data-type="cool">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=80" alt="清冷系模拟女友角色安静侧脸画面" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>清冷系·白岸</h3>
+            <p>话不多，但对细节极度敏感。她不会主动索要关心，却会默默把你提过的小事记在备忘录里。</p>
+            <div><span class="tag">慢热</span><span class="tag pink">细节控</span></div>
+            <div class="card-foot"><span>适合：享受探索感的人</span></div>
+          </div>
+        </article>
+        <article class="card role-card" data-type="sweet">
+          <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=700&q=80" alt="治愈系模拟女友角色夜晚灯光下的温柔模样" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>治愈系·顾南枝</h3>
+            <p>喜欢做饭、写便签，把关心藏在生活缝隙里。模拟女友互动玩法中少见的"生活流"角色，适合长期养成。</p>
+            <div><span class="tag">生活流</span><span class="tag pink">长期线</span></div>
+            <div class="card-foot"><span>适合：喜欢日常经营的人</span></div>
+          </div>
+        </article>
+        <article class="card role-card" data-type="genki">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80" alt="元气系模拟女友角色户外阳光下的开朗笑容" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <h3>元气系·唐栗</h3>
+            <p>运动番女主角式的存在，会因为你的一句应援开心一整天。恋爱模拟里最直接的那种心动，热烈又轻快。</p>
+            <div><span class="tag">直球</span><span class="tag pink">竞技感</span></div>
+            <div class="card-foot"><span>适合：喜欢爽快节奏的人</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选推荐 -->
+  <section id="picks" aria-labelledby="picksTitle" style="background:linear-gradient(180deg,#f7f7fd,#fdfffe 55%,#f7f7fd)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Editor's Picks</span>
+        <h2 id="picksTitle">精选推荐：值得投入时间的模拟女友体验</h2>
+        <p>以下体验方向覆盖不同节奏与情绪浓度，均围绕游戏可以搞的模拟女友这一主题展开，可按自己的空闲时间选择。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="虚拟恋爱游戏界面与手机屏幕上的对话场景" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <h3>轻量陪伴型：每天十分钟的心动日常</h3>
+            <p>主打碎片时间体验，上线点个名、聊几句、收一条晚安语音即可。适合工作繁忙但仍想保留一点情绪出口的玩家，虚拟恋爱游戏在这里扮演的是"低负担陪伴"。</p>
+            <div><span class="tag">碎片时间</span><span class="tag pink">低负担</span><span class="tag">日常陪伴</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80" alt="模拟女友长线剧情游戏中多分支选择画面" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <h3>长线剧情型：一条关系走到深处的完整弧线</h3>
+            <p>拥有多结局与隐藏支线，角色养成需要数周。你做的每个选择都会在后期被回收，模拟女友互动玩法的沉浸感在这类作品里体现得最充分。</p>
+            <div><span class="tag">多结局</span><span class="tag pink">深度养成</span><span class="tag">剧情向</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=900&q=80" alt="模拟女友游戏中生活方式互动与共同兴趣画面" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <h3>生活方式型：一起把日常过得像样</h3>
+            <p>除了聊天，还能共同布置房间、规划周末、交换歌单。把恋爱模拟做成生活模拟，适合喜欢经营感的玩家。</p>
+            <div><span class="tag">经营感</span><span class="tag pink">共同兴趣</span><span class="tag">慢节奏</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511556820780-d912e42b4980?auto=format&fit=crop&w=900&q=80" alt="模拟女友角色情绪对话与告白抉择的剧情瞬间" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <h3>高浓度情绪型：对话即高潮</h3>
+            <p>几乎不依赖数值，全靠对话文本与情绪演出推进。游戏可以搞的模拟女友在这里更像一场互动小说，适合喜欢读文本、细品台词的玩家。</p>
+            <div><span class="tag">文本向</span><span class="tag pink">情绪浓</span><span class="tag">互动小说</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动节奏 -->
+  <section id="flow" aria-labelledby="flowTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Rhythm</span>
+        <h2 id="flowTitle">互动节奏：把一段模拟恋情走完整</h2>
+        <p>从初次见面到关系升温，大致会经历四个阶段。理解节奏，比反复试错更能提升体验。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>初识：建立印象</h3>
+          <p>第一轮对话决定初始好感基线。别急着表现，先观察她的语气习惯与偏好关键词。</p>
+        </div>
+        <div class="step">
+          <h3>熟悉：稳定互动</h3>
+          <p>连续几天的日常问候与共同话题，会让角色进入放松状态，开始主动分享生活细节。</p>
+        </div>
+        <div class="step">
+          <h3>心动：试探边界</h3>
+          <p>模拟女友互动玩法的高潮区。玩笑、沉默、迟到，都会被放大解读，需要更细腻的回应。</p>
+        </div>
+        <div class="step">
+          <h3>确认：走向结局</h3>
+          <p>不同作品会给出不同收束方式。不必强求完美结局，符合你真实选择的往往最耐看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:linear-gradient(180deg,#f7f7fd,#f2f1ff)">
+    <div class="container" style="max-width:900px">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">关于模拟女友的常见问答</h2>
+        <p>整理自玩家最常提出的几个问题，帮助你少走弯路。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">游戏可以搞的模拟女友会不会很耗时间？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>取决于类型。轻量陪伴型每天十分钟就够；长线剧情型通常需要数周持续投入。建议先确认自己的空闲节奏，再挑选对应作品，别让陪伴变成负担。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">模拟女友互动玩法真的会影响结局吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>会。多数虚拟恋爱游戏会记录对话选项、互动频率与关键事件，并在后期合成不同的关系走向。有些隐藏结局甚至需要在中段刻意保持距离才能触发。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">虚拟恋爱游戏适合完全没有经验的人吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>适合。恋爱模拟的门槛主要体现在耐心而非技巧。游戏可以搞的模拟女友本身就提供了安全的试错空间，选错选项也能通过后续互动修复关系。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">角色养成到什么程度算"玩明白"？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>没有统一标准。有人追求全结局收集，有人只走一条线。比较健康的目标是：你在这段关系里感到被理解，也愿意继续了解她的下一句话。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动区 -->
+  <section id="talk" aria-labelledby="talkTitle">
+    <div class="container">
+      <div class="interact">
+        <span class="sec-tag">Community</span>
+        <h2 id="talkTitle" style="margin-bottom:.4rem">玩家互动：你更吃哪一套模拟女友设定？</h2>
+        <p style="color:var(--ink-soft);max-width:44em">喜欢这篇关于游戏可以搞的模拟女友的解析，可以点赞、收藏，或把页面分享给同样在挑恋爱模拟作品的朋友。你的每一次互动，都在帮我们判断下一篇该聊什么。</p>
+        <div class="interact-row">
+          <button class="icon-btn" id="likeBtn" aria-pressed="false"><span aria-hidden="true">♥</span> 点赞 <span id="likeCount">286</span></button>
+          <button class="icon-btn" id="saveBtn" aria-pressed="false"><span aria-hidden="true">★</span> <span id="saveText">收藏</span></button>
+          <button class="icon-btn" id="shareBtn"><span aria-hidden="true">↗</span> 分享</button>
+          <button class="icon-btn" id="copyBtn"><span aria-hidden="true">⧉</span> 复制链接</button>
+          <button class="icon-btn" id="commentBtn"><span aria-hidden="true">✎</span> 展开评论</button>
+          <button class="icon-btn" id="authorBtn"><span aria-hidden="true">ⓘ</span> 作者信息</button>
+        </div>
+
+        <div id="commentPanel" class="hidden" style="margin-top:1.6rem">
+          <div class="comment-box">
+            <div class="comment-item">
+              <div class="avatar" aria-hidden="true">夏</div>
+              <div><strong>夏夜漫游</strong><p>玩了三周治愈系角色，最大的感受是她真的会记得我说过的话，挺奇妙的。</p></div>
+            </div>
+            <div class="comment-item">
+              <div class="avatar" aria-hidden="true">梨</div>
+              <div><strong>梨同学</strong><p>傲娇线永远滴神。嘴上不理人，第二天却主动问昨天为什么没上线，谁扛得住。</p></div>
+            </div>
+            <div class="comment-item">
+              <div class="avatar" aria-hidden="true">白</div>
+              <div><strong>白岸的猫</strong><p>清冷系适合下班后慢慢玩，不催不闹，情绪很稳。模拟女友互动玩法比想象中细腻。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>游戏可以搞的模拟女友</h3>
+        <p>专注虚拟恋爱游戏与模拟女友互动玩法的内容专题，整理角色养成、对话系统与剧情分支的体验观察，帮助玩家找到合拍的恋爱模拟作品。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">玩法解析</a></li>
+          <li><a href="#roles">角色图鉴</a></li>
+          <li><a href="#picks">精选推荐</a></li>
+          <li><a href="#flow">互动节奏</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <ul>
+          <li><a href="#roles">治愈系模拟女友</a></li>
+          <li><a href="#roles">傲娇系恋爱模拟</a></li>
+          <li><a href="#picks">长线剧情养成</a></li>
+          <li><a href="#faq">新手常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于本站</h3>
+        <p>内容为体验观察与观点整理，页面所涉角色与场景均为主题举例。更新于 2026 年 12 月 3 日。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 游戏可以搞的模拟女友专题 · 保留所有权利</span>
+      <span>虚拟恋爱游戏 · 模拟女友互动玩法 · 角色养成</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">作者信息</h3>
+    <p>本页由虚拟恋爱游戏观察组整理，长期体验各类模拟女友作品，关注对话系统设计与角色情绪反馈。内容以体验记录与观点分享为主，欢迎交流不同取向的模拟女友玩法。</p>
+    <p style="font-size:.85rem;color:var(--muted)">最近更新：2026 年 12 月 3 日</p>
+    <button class="btn btn-primary" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 角色标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var roleCards = document.querySelectorAll('.role-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      roleCards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-type') === f);
+        card.classList.toggle('hidden', !match);
+      });
+      showToast('已筛选：' + chip.textContent.trim());
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已点赞，谢谢喜欢' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saveText = document.getElementById('saveText');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveText.textContent = saved ? '已收藏' : '收藏';
+    showToast(saved ? '已加入收藏' : '已取消收藏');
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({title: document.title, url: url}).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('分享链接已复制');
+      }).catch(function(){
+        showToast('可手动复制浏览器地址分享');
+      });
+    } else {
+      showToast('可手动复制浏览器地址分享');
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 评论展开 */
+  var commentBtn = document.getElementById('commentBtn');
+  var commentPanel = document.getElementById('commentPanel');
+  commentBtn.addEventListener('click', function(){
+    var hidden = commentPanel.classList.toggle('hidden');
+    commentBtn.classList.toggle('is-active', !hidden);
+    showToast(hidden ? '评论已收起' : '评论已展开');
+  });
+
+  /* 作者弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    modalMask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+    document.getElementById('authorBtn').focus();
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')){
+      modalMask.classList.remove('show');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var panel = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        item.classList.remove('open');
+        panel.style.maxHeight = '0px';
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "游戏可以搞的模拟女友",
+  "url": "https://example.com/moni-nvyou",
+  "description": "游戏可以搞的模拟女友专题，介绍虚拟恋爱游戏中的模拟女友互动玩法、角色养成、对话系统与情感体验。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "游戏可以搞的模拟女友专题"
+  }
+}
+</script>
+</body>
+      </html>
